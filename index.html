@@ -305,6 +305,149 @@
       color: var(--ink-soft);
     }
 
+    /* ---------- Gallery ---------- */
+    .gallery { margin-top: clamp(3rem, 7vw, 4.5rem); }
+
+    .gallery-head {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .gallery-head h3 {
+      margin: 0;
+      flex: none;
+      font-weight: 400;
+      font-size: clamp(1.3rem, 3.6vw, 1.7rem);
+      color: var(--green-800);
+    }
+
+    .gallery-head::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .gallery-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+      gap: clamp(1.25rem, 3vw, 2rem);
+      align-items: start;
+    }
+
+    .grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-flow: dense;
+      grid-auto-rows: 220px;
+      gap: 10px;
+    }
+
+    .grid li.wide { grid-column: span 2; }
+
+    .grid a {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 6px;
+      background: var(--cream-dim);
+      box-shadow: 0 6px 16px rgba(16, 34, 27, .16);
+    }
+
+    .grid img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+
+    .grid a:hover img, .grid a:focus-visible img { transform: scale(1.04); }
+
+    .clip { position: sticky; top: 1.5rem; margin: 0; }
+
+    .clip .player {
+      width: 100%;
+      padding: 8px;
+      outline-offset: 4px;
+    }
+
+    .clip video { aspect-ratio: 9 / 16; }
+
+    .clip figcaption {
+      margin-top: .9rem;
+      text-align: center;
+      font-style: italic;
+      font-size: .95rem;
+      color: var(--ink-soft);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: rgba(10, 22, 17, .94);
+      color: var(--cream);
+    }
+
+    .lightbox::backdrop { background: rgba(10, 22, 17, .6); }
+
+    .lightbox[open] {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      place-items: center;
+    }
+
+    .lightbox img {
+      max-width: calc(100vw - 7rem);
+      max-height: calc(100dvh - 6rem);
+      width: auto;
+      height: auto;
+      align-self: end;
+      border-radius: 4px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+    }
+
+    .lightbox p {
+      margin: 0;
+      padding: .9rem 1rem 1.2rem;
+      font-style: italic;
+      color: var(--cream-dim);
+      text-align: center;
+    }
+
+    .lightbox button {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid rgba(201, 168, 106, .6);
+      border-radius: 50%;
+      background: rgba(16, 34, 27, .7);
+      color: var(--gold);
+      cursor: pointer;
+    }
+
+    .lightbox button:hover { background: var(--green-700); }
+    .lightbox button svg { width: 20px; height: 20px; }
+    .lightbox .lb-close { top: 1rem; right: 1rem; }
+    .lightbox .lb-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+    .lightbox .lb-next { right: 1rem; top: 50%; transform: translateY(-50%); }
+
     /* ---------- Footer ---------- */
     footer {
       padding: 2.5rem 1.5rem 3rem;
@@ -335,9 +478,15 @@
       .trip-body { grid-template-columns: minmax(0, 1fr); }
       .trip-photo { position: static; width: min(100%, 420px); justify-self: center; order: -1; }
       .story { font-size: 1.05rem; }
+
+      .gallery-layout { grid-template-columns: minmax(0, 1fr); }
+      .clip { position: static; width: min(100%, 300px); justify-self: center; order: -1; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; grid-auto-rows: 58vw; }
+      .lightbox img { max-width: 100vw; max-height: calc(100dvh - 5rem); border-radius: 0; }
+      .lightbox .lb-prev, .lightbox .lb-next { top: auto; bottom: .9rem; transform: none; }
     }
 
-    a:focus-visible, video:focus-visible {
+    a:focus-visible, video:focus-visible, button:focus-visible {
       outline: 2px solid var(--gold);
       outline-offset: 3px;
     }
@@ -425,8 +574,49 @@
             <figcaption>The lads on the first tee</figcaption>
           </figure>
         </div>
+
+        <div class="gallery" aria-labelledby="gallery-title">
+          <div class="gallery-head">
+            <h3 id="gallery-title">Photos &amp; video from the weekend</h3>
+          </div>
+
+          <div class="gallery-layout">
+            <ul class="grid">
+              <li class="wide"><a href="assets/Competition_1.jpeg"><img src="assets/Competition_1.jpeg" width="1600" height="1200" loading="lazy" style="object-position: 50% 60%" alt="Three players waving from a clifftop tee with the sea behind them"></a></li>
+              <li><a href="assets/Competition_2.jpeg"><img src="assets/Competition_2.jpeg" width="1200" height="1600" loading="lazy" alt="A player holding the flag beside the hole, his ball just short of the cup"></a></li>
+              <li class="wide"><a href="assets/Competition_3.jpeg"><img src="assets/Competition_3.jpeg" width="1200" height="1599" loading="lazy" style="object-position: 50% 68%" alt="Three players grinning in a selfie under a big sky"></a></li>
+              <li><a href="assets/Competition_4.jpeg"><img src="assets/Competition_4.jpeg" width="1200" height="1599" loading="lazy" alt="Two players in sunglasses enjoying ice creams in the sunshine"></a></li>
+              <li><a href="assets/Competition_5.jpeg"><img src="assets/Competition_5.jpeg" width="1200" height="1600" loading="lazy" style="object-position: 50% 35%" alt="A player in the clubhouse holding a novelty trophy"></a></li>
+              <li class="wide"><a href="assets/Competition_6.jpeg"><img src="assets/Competition_6.jpeg" width="1200" height="1600" loading="lazy" style="object-position: 50% 32%" alt="Two players arm in arm in the clubhouse, smiling"></a></li>
+              <li><a href="assets/Competition_7.jpeg"><img src="assets/Competition_7.jpeg" width="1200" height="1600" loading="lazy" style="object-position: 50% 30%" alt="A player raising the Lee Luscombe Memorial Trophy, a silver claret jug"></a></li>
+              <li><a href="assets/Competition_8.jpeg"><img src="assets/Competition_8.jpeg" width="1200" height="1600" loading="lazy" style="object-position: 50% 35%" alt="Two players shaking hands as the trophy is presented"></a></li>
+              <li class="wide"><a href="assets/Competition_9.jpeg"><img src="assets/Competition_9.jpeg" width="1600" height="1200" loading="lazy" style="object-position: 50% 30%" alt="Three completed scorecards laid out on a table"></a></li>
+              <li><a href="assets/Competition_10.jpeg"><img src="assets/Competition_10.jpeg" width="1200" height="1600" loading="lazy" style="object-position: 75% 50%" alt="Hornsea Golf Club scorecard"></a></li>
+              <li><a href="assets/Competition_11.jpeg"><img src="assets/Competition_11.jpeg" width="1200" height="1600" loading="lazy" style="object-position: 50% 75%" alt="Bridlington Golf Club scorecard"></a></li>
+              <li><a href="assets/Competition_12.jpeg"><img src="assets/Competition_12.jpeg" width="1200" height="1600" loading="lazy" style="object-position: 50% 55%" alt="Scarborough South Cliff Golf Club scorecard"></a></li>
+            </ul>
+
+            <figure class="clip">
+              <div class="player">
+                <video controls playsinline preload="metadata" aria-label="Video of the players teeing off">
+                  <source src="assets/Competition_13.mp4#t=0.5" type="video/mp4">
+                  Your browser cannot play this video. <a href="assets/Competition_13.mp4">Download it here</a>.
+                </video>
+              </div>
+              <figcaption>Teeing off</figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+      <img alt="">
+      <p></p>
+      <button type="button" class="lb-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button type="button" class="lb-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="lb-next" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    </dialog>
   </main>
 
   <footer>
@@ -437,5 +627,55 @@
     </svg>
     <p>Lee Luscombe &mdash; always remembered</p>
   </footer>
+
+  <script>
+    (function () {
+      var box = document.getElementById('lightbox');
+      if (!box || typeof box.showModal !== 'function') return; // links open the full image instead
+
+      var links = Array.prototype.slice.call(document.querySelectorAll('.grid a'));
+      var img = box.querySelector('img');
+      var caption = box.querySelector('p');
+      var current = 0;
+
+      function show(i) {
+        current = (i + links.length) % links.length;
+        var thumb = links[current].querySelector('img');
+        img.src = links[current].href;
+        img.alt = thumb.alt;
+        caption.textContent = thumb.alt + ' (' + (current + 1) + ' of ' + links.length + ')';
+      }
+
+      links.forEach(function (link, i) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          show(i);
+          box.showModal();
+        });
+      });
+
+      box.querySelector('.lb-close').addEventListener('click', function () { box.close(); });
+      box.querySelector('.lb-prev').addEventListener('click', function () { show(current - 1); });
+      box.querySelector('.lb-next').addEventListener('click', function () { show(current + 1); });
+
+      box.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') show(current - 1);
+        if (e.key === 'ArrowRight') show(current + 1);
+      });
+
+      // click on the dark background closes
+      box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+
+      // swipe on phones
+      var startX = null;
+      box.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+      box.addEventListener('touchend', function (e) {
+        if (startX === null) return;
+        var dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+        startX = null;
+      });
+    })();
+  </script>
 </body>
 </html>
